@@ -1,13 +1,8 @@
-CopyFile /etc/default/grub # grub config. used by `grub-install` (?) and `grub-mkconfig`
-CopyFile /etc/hostname # hostname
 CopyFile /etc/locale.gen # basically language support
-CopyFile /etc/mkinitcpio.conf # kernel modules
-CopyFile /etc/shells # viable shell files
 
 IgnorePath "/etc/sudoers"
 
 CreateLink /etc/localtime /usr/share/zoneinfo/EET # timezone setting
-CreateFile /var/db/sudo/lectured/zoickx 600 '' zoickx > /dev/null # yes, lectured I was
 
 ## Auto-update pacman mirrorlist with reasonable mirrors using [reflector]
 AddPackage reflector # A Python 3 module and script to retrieve and filter the latest Pacman mirror list.
