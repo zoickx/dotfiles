@@ -1,7 +1,5 @@
 ## About
 
-[![sourcehut](https://img.shields.io/badge/origin-sourcehut-212529?link=https://git.sr.ht/~zoickx/dotfiles)](https://git.sr.ht/~zoickx/dotfiles)
-
 * **System**
 
   [Arch Linux](https://archlinux.org/) + [aconfmgr](https://github.com/CyberShadow/aconfmgr).
