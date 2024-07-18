@@ -1,42 +1,3 @@
-###########
-### ANTIGEN
-###########
-
-ADOTDIR=${XDG_CONFIG_HOME}/zsh/antigen
-ANTIGEN=${ADOTDIR}/antigen.zsh
-
-if [[ ! -f ${ANTIGEN} ]]; then
-    echo "Getting the Antigen ZSH plugin manager..."
-    echo "curl -L git.io/antigen -o ${ANTIGEN} --create-dirs"
-    curl -L git.io/antigen -o ${ANTIGEN} --create-dirs 
-fi
-
-typeset -a ANTIGEN_CHECK_FILES=(${ZDOTDIR}/.zshrc)
-
-source ${ANTIGEN}
-
-
-
-###########
-### PLUGINS
-###########
-
-antigen use oh-my-zsh
-
-antigen bundle git
-antigen bundle colored-man-pages
-antigen bundle fzf
-antigen bundle Aloxaf/fzf-tab
-antigen bundle zsh-users/zsh-syntax-highlighting
-antigen bundle zsh-users/zsh-completions
-
-antigen apply
-
-## SKIM:
-# 1) https://github.com/Aloxaf/fzf-tab/issues/228
-
-
-
 ##########
 ### CONFIG
 ##########
@@ -49,7 +10,7 @@ eval "$(zoxide init zsh --cmd j)"
 unalias j
 j () {
     __zoxide_z "$@"
-    exa --long --time-style=long-iso --sort=type
+    eza --long --time-style=long-iso --git --sort=type
 }
 
 # editor
@@ -81,6 +42,45 @@ export SKIM_DEFAULT_OPTS="$SKIM_DEFAULT_OPTS"\
 
 
 
+
+###########
+### ANTIGEN
+###########
+
+ADOTDIR=${XDG_CONFIG_HOME}/zsh/antigen
+ANTIGEN=${ADOTDIR}/antigen.zsh
+
+if [[ ! -f ${ANTIGEN} ]]; then
+    echo "Getting the Antigen ZSH plugin manager..."
+    echo "curl -L git.io/antigen -o ${ANTIGEN} --create-dirs"
+    curl -L git.io/antigen -o ${ANTIGEN} --create-dirs 
+fi
+
+typeset -a ANTIGEN_CHECK_FILES=(${ZDOTDIR}/.zshrc)
+
+source ${ANTIGEN}
+
+
+
+
+###########
+### PLUGINS
+###########
+
+antigen use oh-my-zsh
+
+antigen bundle git
+antigen bundle colored-man-pages
+antigen bundle fzf
+antigen bundle Aloxaf/fzf-tab
+antigen bundle zsh-users/zsh-syntax-highlighting
+antigen bundle zsh-users/zsh-completions
+
+antigen apply
+
+
+
+
 ###########
 ### ALIASES
 ###########
@@ -92,6 +92,7 @@ alias now="date +\(%a\)\ %Y-%m-%d\ %H:%M\ %Z; TZ=":America/Los_Angeles" date +\(
 alias how=tldr # tldr is just so unpleasant to type :)
 alias jos=joshuto # same
 alias jmtpfs="echo Check out [android-file-transfer] instead"
+#alias hx="helix"
 
 ### Rust fleet
 alias bat='bat --color=always'
@@ -99,9 +100,8 @@ alias ps='procs'
 alias du="dua"
 
 # Cool [ls]
-alias l="exa --long --time-style=long-iso --sort=type"
-alias la="exa --all --long --time-style=long-iso --sort=type"
-alias ls="exa --sort=type"
-alias lt="exa --sort=type --all --tree"
-alias lt2="exa --sort=type --all --tree --level=2"
-
+alias l="eza --long --time-style=long-iso --git --sort=type"
+alias la="eza --all --long --time-style=long-iso --git --sort=type"
+alias ls="eza --sort=type"
+alias lt="eza --sort=type --all --tree"
+alias lt2="eza --sort=type --all --tree --level=2"
