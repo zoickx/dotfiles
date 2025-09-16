@@ -8,7 +8,7 @@ vim.g.neovide_cursor_animate_in_insert_mode = true
 vim.g.neovide_scroll_animation_length = 0.07
 vim.g.neovide_cursor_animation_length = 0.025
 vim.g.neovide_cursor_trail_size = 0.1
-vim.o.guifont = "Iosevka:h15"
+vim.o.guifont = "{{mono_font_family}}:h{{mono_font_size}}"
 
 -- NVIM
 vim.wo.relativenumber = false
