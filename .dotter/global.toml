@@ -278,6 +278,7 @@ depends = ["gui", "base16-theme"]
 "sway/waybar.css" = "~/.config/waybar/style.css"
 "sway/mako.conf" = "~/.config/mako/config"
 "sway/tofi.conf" = "~/.config/tofi/config"
+"sway/config.d" = "~/.config/sway/config.d"
 
 [git]
 depends = ["global"]
