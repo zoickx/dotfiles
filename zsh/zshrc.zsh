@@ -7,7 +7,6 @@ eval "$(starship init zsh)"
 
 # [[https://github.com/ajeetdsouza/zoxide]]
 eval "$(zoxide init zsh --cmd j)"
-unalias j
 j () {
     __zoxide_z "$@"
     eza --long --time-style=long-iso --git --sort=type
@@ -22,16 +21,6 @@ export LESSHISTFILE="/dev/null"
 # increase ZSH history size..substantially
 export HISTSIZE=1000000
 export SAVEHIST=$HISTSIZE
-
-## [[https://github.com/lotabout/skim]]
-export FZF_BASE=/usr/share/skim
-
-# WARN: neither of these work properly;
-#       > alias fzf=sk
-#       > fzf() { sk }
-#       > sk $@
-#
-#       Instead: [ln -s /usr/bin/sk ~/.local/bin/fzf]
 
 ## base16
 ## stolen from [https://github.com/base16-project/base16-fzf]

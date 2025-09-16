@@ -1,1 +1,1 @@
-packages = ["git", "zsh", "alacritty", "sway", "mpv", "vis", "helix", "emacs", "nvim"]
+packages = ["git", "zsh", "alacritty", "sway", "mpv", "nvim"]
