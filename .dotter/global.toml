@@ -2,12 +2,15 @@
 username = "zoickx"
 full_name = "Ilia Zaichuk"
 email = "zoickx@ztld.org"
+editor = "nvim"
 
 [gui.variables]
-mono_font_family = "Iosevka"
+mono_font_family = "IosevkaNerdFont"
 mono_font_size = "16.0"
 sans_font_family = "Inter"
 sans_font_size = "12.0"
+gtk_theme = "Nordic-darker"
+icon_theme = "Papirus-Dark"
 
 #[base16-theme.variables]
 #base16-theme-name = "base16-google-dark"

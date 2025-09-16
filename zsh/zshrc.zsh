@@ -14,7 +14,7 @@ j () {
 }
 
 # editor
-export EDITOR=vis
+export EDITOR={{editor}}
 
 # do not create ~/.lesshst
 export LESSHISTFILE="/dev/null"
