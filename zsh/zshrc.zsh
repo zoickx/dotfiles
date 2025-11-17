@@ -75,6 +75,8 @@ antigen use oh-my-zsh
 antigen bundle git
 antigen bundle colored-man-pages
 antigen bundle fzf
+antigen bundle nvm
+antigen bundle python
 antigen bundle Aloxaf/fzf-tab
 antigen bundle zsh-users/zsh-syntax-highlighting
 antigen bundle zsh-users/zsh-completions
@@ -88,7 +90,6 @@ antigen apply
 ### ALIASES
 ###########
 
-alias aura='aura --color=always'
 alias cal='cal -m'
 alias diff='diff --unified --color'
 alias now="date +\(%a\)\ %Y-%m-%d\ %H:%M\ %Z; TZ=":America/Los_Angeles" date +\(%a\)\ %Y-%m-%d\ %H:%M\ %Z; echo; cal"
