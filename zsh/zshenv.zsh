@@ -6,6 +6,7 @@ export PATH=~/.local/bin:$PATH
 export PATH=~/.cargo/bin:$PATH
 export PATH=~/.cabal/bin:$PATH
 export PATH=~/.ghcup/bin:$PATH
+export PATH=~/.deno/bin:$PATH
 
 export GOPATH=~/.go
 export PATH=~/.go/bin:$PATH
