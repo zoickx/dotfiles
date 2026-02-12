@@ -21,3 +21,6 @@ export MOZ_ENABLE_WAYLAND=1
 
 # no ~/.ghcup
 export GHCUP_USE_XDG_DIRS=1
+
+# flatpak com.bitwarden.desktop ssh agent
+export SSH_AUTH_SOCK=/home/zoickx/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
