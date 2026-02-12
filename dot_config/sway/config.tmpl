@@ -152,6 +152,11 @@ bindsym Alt+Ctrl+Delete exec flatpak run io.missioncenter.MissionCenter
 # [gammastep-indicator] for tray icon also
 exec gammastep -l 50:30 -t 6500K:2500K
 
+# xdg-autostart
+# https://github.com/swaywm/sway/wiki/Startup-(process-manager)-Integration
+# https://wiki.archlinux.org/title/XDG_Autostart
+exec dex -a
+
 ## GTK theme
 ## [https://github.com/swaywm/sway/wiki/GTK-3-settings-on-Wayland]
 set $gnome-schema org.gnome.desktop.interface
