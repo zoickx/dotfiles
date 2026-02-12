@@ -1,5 +1,9 @@
 sourceDir = "~/dotfiles"
 
+encryption = "gpg"
+gpg.symmetric = true
+gpg.args = ["--quiet", "--batch", "--passphrase", {{ (bitwarden "item" "chezmoi").login.password | quote }}, "--no-symkey-cache"]
+
 [data]
 username = "zoickx"
 full_name = "Ilia Zaichuk"
