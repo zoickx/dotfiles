@@ -1,6 +1,6 @@
 return {
   -- don't autoclose all parens
-  { "echasnovski/mini.pairs", enabled = false },
+  { "nvim-mini/mini.pairs", enabled = false },
 
   {
     "akinsho/bufferline.nvim",
