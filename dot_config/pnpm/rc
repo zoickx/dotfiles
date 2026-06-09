@@ -1,1 +1,3 @@
 minimum-release-age=10080
+global-bin-dir="$PNPM_HOME/bin"
+global-dir="$PNPM_HOME/global"
