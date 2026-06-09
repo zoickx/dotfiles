@@ -3,8 +3,7 @@ export HISTFILE=${ZDOTDIR}/history
 
 export PATH=~/.local/bin:$PATH
 
-export PATH=~/.deno/bin:$PATH
-
+# golang
 export GOPATH=~/.go
 export PATH=~/.go/bin:$PATH
 
@@ -22,6 +21,9 @@ export PATH=~/.local/share/cargo/bin:$PATH
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
+
+# deno
+export PATH=~/.deno/bin:$PATH
 
 # flatpak com.bitwarden.desktop ssh agent
 export SSH_AUTH_SOCK=/home/zoickx/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
