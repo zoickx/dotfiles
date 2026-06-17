@@ -1,38 +1,42 @@
-export ZDOTDIR=${XDG_CONFIG_HOME}/zsh
-export HISTFILE=${ZDOTDIR}/history
+export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
+export HISTFILE="$ZDOTDIR/history"
 
-export PATH=~/.local/bin:$PATH
+export PATH="$HOME/.local/bin:$PATH"
 
 # golang
-export GOPATH=~/.go
-export PATH=~/.go/bin:$PATH
+export GOPATH="$XDG_DATA_HOME/go"
+export PATH="$GOPATH/bin:$PATH"
 
 # opam
-[[ ! -r /home/zoickx/.opam/opam-init/init.zsh ]] || source /home/zoickx/.opam/opam-init/init.zsh  > /dev/null 2> /dev/null
+export OPAMROOT="$XDG_DATA_HOME/opam"
+[[ ! -r "$OPAMROOT/opam-init/init.zsh" ]] || source "$OPAMROOT/opam-init/init.zsh" > /dev/null 2> /dev/null
 
 # ghcup
 export GHCUP_USE_XDG_DIRS=1
 
 # rustup
-export RUSTUP_HOME=~/.local/share/rustup
-export CARGO_HOME=~/.local/share/cargo
-export PATH=~/.local/share/cargo/bin:$PATH
+export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
+export CARGO_HOME="$XDG_DATA_HOME/cargo"
+export PATH="$CARGO_HOME/bin:$PATH"
 
 # pnpm
-export PNPM_HOME="$HOME/.local/share/pnpm"
+export PNPM_HOME="$XDG_DATA_HOME/pnpm"
 export PATH="$PNPM_HOME/bin:$PATH"
 
 # deno
-export PATH=~/.deno/bin:$PATH
+export DENO_INSTALL_ROOT="$XDG_DATA_HOME/deno"
+export DENO_INSTALL="$DENO_INSTALL_ROOT"
+export PATH="$DENO_INSTALL_ROOT/bin:$PATH"
 
 # flatpak com.bitwarden.desktop ssh agent
-export SSH_AUTH_SOCK=/home/zoickx/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+export SSH_AUTH_SOCK="$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock"
 
 # Android
-export ANDROID_SDK_ROOT="${XDG_DATA_HOME}/android/sdk"
+export ANDROID_SDK_ROOT="$XDG_DATA_HOME/android/sdk"
 export ANDROID_HOME="$ANDROID_SDK_ROOT"
 export JAVA_HOME="/usr/lib/jvm/default"
 export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
 
 # Lean
-source $HOME/.elan/env
+export ELAN_HOME="$XDG_DATA_HOME/elan"
+export PATH="$ELAN_HOME/bin:$PATH"
