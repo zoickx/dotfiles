@@ -27,3 +27,12 @@ export PATH=~/.deno/bin:$PATH
 
 # flatpak com.bitwarden.desktop ssh agent
 export SSH_AUTH_SOCK=/home/zoickx/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock
+
+# Android
+export ANDROID_SDK_ROOT="${XDG_DATA_HOME}/android/sdk"
+export ANDROID_HOME="$ANDROID_SDK_ROOT"
+export JAVA_HOME="/usr/lib/jvm/default"
+export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platform-tools:$ANDROID_SDK_ROOT/emulator:$PATH"
+
+# Lean
+source $HOME/.elan/env
