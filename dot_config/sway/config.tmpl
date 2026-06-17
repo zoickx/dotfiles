@@ -7,7 +7,7 @@ set $down j
 set $up k
 set $right l
 
-set $term alacritty
+set $term ghostty
 set $editor /usr/bin/distrobox-enter -n mainbox -- neovide
 
 ### Output configuration
@@ -41,8 +41,8 @@ input "type:pointer" {
 set $menu tofi-drun | xargs swaymsg exec --
 
 ### Key bindings
-    bindsym $mod+Return exec $term -e distrobox enter mainbox
-    bindsym $mod+Shift+Return exec $term
+    bindsym $mod+Return exec $term
+    bindsym $mod+Shift+Return exec $term -e bash
     bindsym $mod+e exec $editor
     bindsym $mod+Shift+q kill
     bindsym $mod+d exec $menu
