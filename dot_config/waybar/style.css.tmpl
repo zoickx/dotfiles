@@ -58,6 +58,7 @@ window#waybar {
 #network,
 #pulseaudio,
 #custom-media,
+#custom-caffeine,
 #tray,
 #mode,
 #idle_inhibitor,
@@ -156,6 +157,21 @@ label:focus {
 
 #custom-media.custom-vlc {
     background-color: {{ .base09 }};
+}
+
+#custom-caffeine {
+    background-color: {{ .base02 }};
+    color: {{ .base05 }};
+}
+
+#custom-caffeine.active {
+    background-color: {{ .base0B }};
+    color: {{ .base00 }};
+}
+
+#custom-caffeine.inactive {
+    background-color: {{ .base02 }};
+    color: {{ .base0A }};
 }
 
 #temperature {

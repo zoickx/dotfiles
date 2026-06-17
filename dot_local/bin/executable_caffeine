@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+
+readonly INHIBITOR_ID="CaffeineToggle"
+readonly RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+readonly PID_FILE="$RUNTIME_DIR/caffeine.pid"
+
+read_pid() {
+    [ -r "$PID_FILE" ] || return 1
+
+    local pid
+    IFS= read -r pid < "$PID_FILE" || return 1
+
+    case "$pid" in
+        ''|*[!0-9]*)
+            return 1
+            ;;
+    esac
+
+    printf '%s\n' "$pid"
+}
+
+pid_matches_inhibitor() {
+    local pid="$1"
+    local cmdline
+
+    [ -r "/proc/$pid/cmdline" ] || return 1
+    cmdline="$(tr '\0' ' ' < "/proc/$pid/cmdline")"
+
+    case "$cmdline" in
+        *systemd-inhibit*"--who=$INHIBITOR_ID"*)
+            return 0
+            ;;
+    esac
+
+    return 1
+}
+
+active_pid() {
+    local pid
+    pid="$(read_pid)" || return 1
+
+    if kill -0 "$pid" 2>/dev/null && pid_matches_inhibitor "$pid"; then
+        printf '%s\n' "$pid"
+        return 0
+    fi
+
+    rm -f "$PID_FILE"
+    return 1
+}
+
+toggle() {
+    local pid
+
+    if pid="$(active_pid)"; then
+        # Disable sleep inhibition
+        kill "$pid"
+        rm -f "$PID_FILE"
+        notify-send "Caffeine" "Disabled (Laptop will sleep on lid close)" -i power-profile-power-saver-symbolic
+    else
+        # Enable sleep inhibition
+        systemd-inhibit \
+            --what=handle-lid-switch \
+            --who="$INHIBITOR_ID" \
+            --why="Caffeine enabled" \
+            --mode=block \
+            sleep infinity &
+
+        local inhibit_pid=$!
+
+        sleep 0.1
+
+        if ! kill -0 "$inhibit_pid" 2>/dev/null || ! pid_matches_inhibitor "$inhibit_pid"; then
+            rm -f "$PID_FILE"
+            notify-send "Caffeine" "Failed to enable sleep inhibition" -i dialog-error
+            return 1
+        fi
+
+        printf '%s\n' "$inhibit_pid" > "$PID_FILE"
+        notify-send "Caffeine" "Enabled (Laptop will not sleep on lid close)" -i power-profile-performance-symbolic
+    fi
+    # Refresh Waybar custom module (signal 8) if Waybar is running
+    pkill -u "$(id -u)" -RTMIN+8 waybar 2>/dev/null
+}
+
+is_active() {
+    active_pid >/dev/null
+}
+
+status() {
+    if is_active; then
+        printf '%s\n' "Enabled"
+    else
+        printf '%s\n' "Disabled"
+    fi
+}
+
+status_json() {
+    if is_active; then
+        printf '%s\n' '{"text": "☕", "alt": "active", "tooltip": "Caffeine: Enabled", "class": "active"}'
+    else
+        printf '%s\n' '{"text": "💤", "alt": "inactive", "tooltip": "Caffeine: Disabled", "class": "inactive"}'
+    fi
+}
+
+case "$1" in
+    toggle)
+        toggle
+        ;;
+    status)
+        if [ "$2" = "--json" ]; then
+            status_json
+        else
+            status
+        fi
+        ;;
+    *)
+        printf 'Usage: %s {toggle|status [--json]}\n' "$0"
+        exit 1
+        ;;
+esac

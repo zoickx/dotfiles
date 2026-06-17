@@ -181,3 +181,7 @@ client.placeholder      {{ .base00 }} {{ .base00 }} {{ .base05 }} {{ .base00 }} 
 
 include "/etc/sway/config.d/*.conf"
 include "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf"
+
+# Lid switch configuration
+bindswitch --reload --locked lid:on exec loginctl lock-session; output eDP-1 disable
+bindswitch --reload --locked lid:off output eDP-1 enable

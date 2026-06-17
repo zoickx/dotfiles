@@ -3,9 +3,17 @@
     "position": "bottom",
     "height": 22,
     "modules-left": ["sway/workspaces", "sway/mode","sway/window"],
-    "modules-right": ["tray", "pulseaudio", "network", "battery", "clock"],
+    "modules-right": ["tray", "custom/caffeine", "pulseaudio", "network", "battery", "clock"],
     "sway/window": {
         "max-length": 50
+    },
+    "custom/caffeine": {
+        "exec": "~/.local/bin/caffeine status --json",
+        "return-type": "json",
+        "on-click": "~/.local/bin/caffeine toggle",
+        "signal": 8,
+        "interval": "once",
+        "tooltip": true
     },
     "idle_inhibitor": {
         "format": "{icon}",
