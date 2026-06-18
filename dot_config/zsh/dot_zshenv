@@ -3,6 +3,9 @@ export HISTFILE="$ZDOTDIR/history"
 
 export PATH="$HOME/.local/bin:$PATH"
 
+# codex cli
+export CODEX_HOME="$XDG_CONFIG_HOME/codex"
+
 # golang
 export GOPATH="$XDG_DATA_HOME/go"
 export PATH="$GOPATH/bin:$PATH"
