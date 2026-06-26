@@ -4,4 +4,14 @@
   "features": ["rules", "skills"],
   "delete": false,
   "verbose": false,
+  "sources": [
+    {
+      "source": "JuliusBrussee/caveman",
+      "skills": ["caveman"]
+    },
+    {
+      "source": "DietrichGebert/ponytail",
+      "skills": ["ponytail"]
+    }
+  ]
 }
