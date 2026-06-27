@@ -2,21 +2,20 @@
 name: okf
 description: "Work with Open Knowledge Format (OKF) v0.1 knowledge bundles: create, inspect, edit, validate, or consume directory trees of Markdown concept documents with YAML frontmatter, index.md files, log.md files, citations, and bundle-relative cross-links. Use when the user mentions OKF, Open Knowledge Format, knowledge bundles, concept documents, OKF repositories, or asks to structure knowledge for agent-readable exchange."
 ---
-
 # OKF
 
 <!-- okf_spec: {"github_api":"https://api.github.com/repos/GoogleCloudPlatform/knowledge-catalog/contents/okf/SPEC.md?ref=main","raw_url":"https://raw.githubusercontent.com/GoogleCloudPlatform/knowledge-catalog/main/okf/SPEC.md","version":"0.1"} -->
 
-Use this skill for Open Knowledge Format (OKF) v0.1 draft bundles: self-contained Markdown directory trees for human-readable and agent-readable knowledge.
+Skill for Open Knowledge Format (OKF) v0.1 draft bundles: self-contained Markdown dir trees, human- and agent-readable knowledge.
 
 ## Core Model
 
-- Bundle: the directory tree, zip, tarball, or repo subtree being exchanged.
+- Bundle: dir tree, zip, tarball, or repo subtree exchanged.
 - Concept: every non-reserved `.md` file.
-- Concept ID: bundle-relative path without `.md`.
-- Reserved files: `index.md` and `log.md` at any directory level.
-- Relationships: ordinary Markdown links. Prefer absolute bundle-relative links, such as `/tables/orders.md`; use relative links when clearer.
-- Philosophy: simple files, structural Markdown, explicit metadata, no hidden stores, registries, SDKs, or fixed taxonomy.
+- Concept ID: bundle-relative path minus `.md`.
+- Reserved files: `index.md`, `log.md` at any dir level.
+- Relationships: ordinary Markdown links. Prefer absolute bundle-relative links like `/tables/orders.md`; use relative when clearer.
+- Philosophy: simple files, structural Markdown, explicit metadata. No hidden stores, registries, SDKs, fixed taxonomy.
 
 ## Bundle Shape
 
@@ -30,13 +29,13 @@ bundle/
     └── concept.md
 ```
 
-- Organize directories by the producer's domain.
-- Use git when possible for history, attribution, and diffs.
-- Do not treat `index.md` or `log.md` as concepts.
+- Organize dirs by producer's domain.
+- Use git when possible: history, attribution, diffs.
+- `index.md` and `log.md` are not concepts.
 
 ## Concept Documents
 
-Every concept document is UTF-8 Markdown with YAML frontmatter followed by a Markdown body.
+Each concept doc = UTF-8 Markdown: YAML frontmatter then Markdown body.
 
 ```markdown
 ---
@@ -62,29 +61,29 @@ timestamp: 2026-05-28T00:00:00Z
 
 Frontmatter:
 
-- Required: `type`, a non-empty descriptive string. Examples: `BigQuery Table`, `API Endpoint`, `Metric`, `Playbook`, `Reference`.
+- Required: `type`, non-empty descriptive string. E.g. `BigQuery Table`, `API Endpoint`, `Metric`, `Playbook`, `Reference`.
 - Recommended when known: `title`, `description`, `resource`, `tags`, `timestamp`.
-- Producer-defined keys are allowed. Preserve unknown keys when editing.
-- Keep `description` to one sentence.
+- Producer-defined keys allowed. Preserve unknown keys when editing.
+- `description`: one sentence.
 - Refresh `timestamp` only for meaningful content changes.
 
 Body:
 
-- Use standard Markdown: headings, lists, tables, fenced code.
-- No body section is required.
+- Standard Markdown: headings, lists, tables, fenced code.
+- No body section required.
 - Conventional sections: `# Schema`, `# Examples`, `# Citations`.
-- Add `# Citations` for sourced claims. Use numbered links to URLs, bundle-relative paths, or bundled reference files.
+- Add `# Citations` for sourced claims. Numbered links to URLs, bundle-relative paths, or bundled reference files.
 
 ## Index Files
 
-Use `index.md` for navigation and progressive disclosure.
+`index.md` = navigation + progressive disclosure.
 
 - Usually no frontmatter.
-- Root `index.md` may declare only `okf_version: "0.1"` in frontmatter.
+- Root `index.md` may declare only `okf_version: "0.1"`.
 - Group links under headings.
 - Include descriptions when available.
-- Link subdirectories when useful.
-- Generate or synthesize missing indexes when helpful.
+- Link subdirs when useful.
+- Generate/synthesize missing indexes when helpful.
 
 ```markdown
 # Tables
@@ -95,11 +94,11 @@ Use `index.md` for navigation and progressive disclosure.
 
 ## Log Files
 
-Use `log.md` for chronological directory-scoped history.
+`log.md` = chronological dir-scoped history.
 
-- Newest entries first.
-- Use ISO date headings: `## YYYY-MM-DD`.
-- Labels such as `**Update**`, `**Creation**`, and `**Deprecation**` are conventions.
+- Newest first.
+- ISO date headings: `## YYYY-MM-DD`.
+- Labels like `**Update**`, `**Creation**`, `**Deprecation**` are conventions.
 
 ```markdown
 # Directory Update Log
@@ -111,35 +110,35 @@ Use `log.md` for chronological directory-scoped history.
 
 ## Workflows
 
-Creating or expanding:
+Creating/expanding:
 
-1. Choose the bundle root.
-2. Create domain-shaped directories.
-3. Create one concept per knowledge unit.
-4. Add required `type` and known recommended frontmatter.
+1. Choose bundle root.
+2. Create domain-shaped dirs.
+3. One concept per knowledge unit.
+4. Add required `type` + known recommended frontmatter.
 5. Write structural Markdown.
-6. Add links and citations.
-7. Refresh relevant `index.md` and `log.md` files.
+6. Add links + citations.
+7. Refresh relevant `index.md` and `log.md`.
 8. Validate before finishing.
 
 Reading:
 
-1. Locate the bundle root.
+1. Locate bundle root.
 2. Read root `index.md` first when present.
 3. Traverse indexes before individual concepts when possible.
 4. Parse frontmatter and body separately.
-5. Use metadata for routing and summaries.
+5. Use metadata for routing + summaries.
 6. Follow links for local context.
 7. Preserve citations.
 
 Editing:
 
-- Preserve unknown frontmatter keys and existing formatting where practical.
-- Preserve concept IDs unless the user asks to reorganize paths.
-- Update links when moving or renaming concepts.
+- Preserve unknown frontmatter keys + existing formatting where practical.
+- Preserve concept IDs unless user asks to reorganize paths.
+- Update links when moving/renaming concepts.
 - Prefer absolute bundle-relative links for stability.
 - Update indexes after adding, removing, renaming, or changing descriptions.
-- Add log entries for material edits when the bundle uses logs.
+- Add log entries for material edits when bundle uses logs.
 
 ## Validation
 
@@ -147,8 +146,8 @@ Conformant OKF v0.1 bundles have:
 
 - Parseable YAML frontmatter on every concept.
 - Non-empty `type` on every concept.
-- `index.md` files that follow the index conventions when present.
-- `log.md` files that use `YYYY-MM-DD` headings when present.
+- `index.md` follows index conventions when present.
+- `log.md` uses `YYYY-MM-DD` headings when present.
 
 Do not reject bundles for:
 
@@ -158,4 +157,4 @@ Do not reject bundles for:
 - Broken links.
 - Missing indexes.
 
-When consuming, degrade gracefully. When authoring, keep content minimal, explicit, and easy to traverse.
+When consuming, degrade gracefully. When authoring, keep content minimal, explicit, easy to traverse.

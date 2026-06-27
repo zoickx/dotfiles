@@ -7,7 +7,7 @@
   "sources": [
     {
       "source": "JuliusBrussee/caveman",
-      "skills": ["caveman"]
+      "skills": ["caveman", "caveman-compress"]
     },
     {
       "source": "DietrichGebert/ponytail",
