@@ -82,7 +82,13 @@ vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
     if vim.fn.argc() == 0 and vim.api.nvim_buf_get_name(0) == "" then
       vim.schedule(function()
-        vim.cmd("Yazi")
+        require("yazi").yazi({
+          hooks = {
+            on_yazi_ready = function(_, _, process_api)
+              process_api:emit_to_yazi({ "plugin", "zoxide" })
+            end,
+          },
+        })
       end)
     end
   end,
