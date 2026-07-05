@@ -13,7 +13,7 @@ chezmoi-init:
 agents: rulesync-install rulesync-generate
 
 rulesync-install:
-	cd "$(RULESYNC_ROOT)" && rulesync install --config "$(RULESYNC_CONFIG)"
+	cd "$(RULESYNC_ROOT)" && rulesync install --config "$(RULESYNC_CONFIG)" --update
 
 rulesync-generate:
 	rulesync generate --global --targets "$(RULESYNC_TARGETS)" --config "$(RULESYNC_ROOT)/$(RULESYNC_CONFIG)" --input-root "$(RULESYNC_ROOT)"
