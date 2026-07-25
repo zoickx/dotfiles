@@ -7,7 +7,7 @@ set $down j
 set $up k
 set $right l
 
-set $term ghostty
+set $term alacritty
 set $editor /usr/bin/distrobox-enter -n mainbox -- zsh -c 'exec neovide'
 
 ### Output configuration
@@ -41,8 +41,8 @@ input "type:pointer" {
 set $menu tofi-drun | xargs swaymsg exec --
 
 ### Key bindings
-    bindsym $mod+Return exec $term
-    bindsym $mod+Shift+Return exec $term -e bash
+    bindsym $mod+Return exec $term -e distrobox enter mainbox
+    bindsym $mod+Shift+Return exec $term
     bindsym $mod+e exec $editor
     bindsym $mod+Shift+q kill
     bindsym $mod+d exec $menu
@@ -185,3 +185,6 @@ include "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf"
 # Lid switch configuration
 bindswitch --reload --locked lid:on exec loginctl lock-session; output eDP-1 disable
 bindswitch --reload --locked lid:off output eDP-1 enable
+
+bindsym --no-repeat $mod+Tab exec voxtype record start
+bindsym --release $mod+Tab exec voxtype record stop
