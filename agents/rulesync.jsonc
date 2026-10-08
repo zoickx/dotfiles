@@ -6,12 +6,24 @@
   "verbose": false,
   "sources": [
     {
-      "source": "JuliusBrussee/caveman",
-      "skills": ["caveman", "caveman-compress"]
+      "source": "AminBlg/SimpleEnglish",
+      "skills": ["simple-english"]
+    },
+    {
+      "source": "ayghri/i-have-adhd",
+      "skills": ["i-have-adhd"]
     },
     {
       "source": "DietrichGebert/ponytail",
       "skills": ["ponytail"]
+    },
+    {
+      "source": "amelnagdy/delegate-skills",
+      "skills": ["codex-delegate", "opencode-delegate", "agy-delegate", "claude-delegate"]
+    },
+    {
+      "source": "mattpocock/skills",
+      "skills": ["grilling"]
     }
   ]
 }
