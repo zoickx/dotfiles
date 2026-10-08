@@ -18,10 +18,6 @@
       "skills": ["ponytail"]
     },
     {
-      "source": "amelnagdy/delegate-skills",
-      "skills": ["codex-delegate", "opencode-delegate", "agy-delegate", "claude-delegate"]
-    },
-    {
       "source": "mattpocock/skills",
       "skills": ["grilling"]
     }
