@@ -1,3 +1,6 @@
 .vscode
 .gitignored
 .gitignored/**
+
+.env
+.env/
