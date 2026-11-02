@@ -5,15 +5,12 @@ agents/**
 
 {{ if .headless }}
 .config/alacritty
-.config/ghostty
-.config/mako
 .config/mpv
 .config/rclone
 .config/sway
 .config/swaylock
 .config/systemd
 .config/tofi
-.config/VSCodium
 .config/waybar
 .local/bin/caffeine
 .ssh
