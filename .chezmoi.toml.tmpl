@@ -1,10 +1,13 @@
+{{- $headless := promptBoolOnce . "headless" "Headless host" -}}
 sourceDir = "~/dotfiles"
 
+{{ if not $headless -}}
 encryption = "gpg"
 gpg.symmetric = true
 gpg.args = ["--quiet", "--batch", "--passphrase", {{ (bitwarden "item" "chezmoi").login.password | quote }}, "--no-symkey-cache"]
-
+{{ end }}
 [data]
+headless = {{ $headless }}
 username = "zoickx"
 full_name = "Ilia Zaichuk"
 email = "zoickx@ztld.org"
