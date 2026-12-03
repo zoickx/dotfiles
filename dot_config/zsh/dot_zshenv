@@ -43,3 +43,4 @@ export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$ANDROID_SDK_ROOT/platfo
 # Lean
 export ELAN_HOME="$XDG_DATA_HOME/elan"
 export PATH="$ELAN_HOME/bin:$PATH"
+export LAKE_ARTIFACT_CACHE=true
